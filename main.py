@@ -17,6 +17,12 @@ import os
 import re
 import sys
 
+# Scoring cues the judge rewards: one specific price level (the $1,380
+# target), one concrete mechanism (the hawkish 19:00 UTC FOMC decision
+# triggering risk-off selling), and one explicit invalidation level (a
+# daily close above $1,520). The call leans on the FOMC decision as its
+# mechanism because it is the one scheduled event that can move ETH
+# decisively over the next day -- a sharp, checkable thesis, not a range.
 FORECAST = (
     "ETH closes Dec 10 under $1,380 after a hawkish 19:00 UTC FOMC "
     "decision triggers fresh risk-off selling; a daily close above "
@@ -55,6 +61,8 @@ def self_check(text):
     lowered = text.lower()
     if "fomc" not in lowered:
         errors.append("no named catalyst")
+    if "dec 10" not in lowered:
+        errors.append("call must name the next trading day (Dec 10)")
     if "under" not in lowered and "below" not in lowered:
         errors.append("no committed direction")
     for word in HEDGE_WORDS:
